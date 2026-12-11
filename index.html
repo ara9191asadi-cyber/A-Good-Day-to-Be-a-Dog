@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>یک روز خوب برای سگ بودن | سریال کره‌ای</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(135deg, #4facfe 0%, #7b6cf6 50%, #b06ef0 100%);
+      font-family: 'Segoe UI', Tahoma, 'Iranian Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      color: #1e2545;
+    }
+
+    .drama-card {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 3rem 3rem 2rem 2rem;
+      box-shadow: 0 30px 60px rgba(70, 60, 160, 0.35), 0 0 0 3px rgba(255, 255, 255, 0.6);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .drama-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 40px 70px rgba(70, 60, 160, 0.45), 0 0 0 3px rgba(255, 255, 255, 0.8);
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background: linear-gradient(120deg, #e8f3ff 0%, #efe6ff 100%);
+      padding: 2rem 2rem 1.5rem 2rem;
+      gap: 2rem;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "🐶";
+      position: absolute;
+      bottom: 10px;
+      left: 30px;
+      font-size: 5rem;
+      opacity: 0.12;
+      transform: rotate(-10deg);
+      pointer-events: none;
+    }
+
+    .poster {
+      flex: 0 0 180px;
+      height: 240px;
+      background: linear-gradient(135deg, #5b8def, #a06ef0);
+      border-radius: 24px;
+      box-shadow: 0 20px 30px -8px rgba(80, 60, 160, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poster span {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-top: 0.5rem;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .poster::before {
+      content: "★";
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 1.6rem;
+      color: #fff9c4;
+      text-shadow: 0 0 15px #ffe066;
+    }
+
+    .poster::after {
+      content: "2023";
+      position: absolute;
+      bottom: 10px; left: 0; right: 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 2px;
+    }
+
+    .title-block { flex: 1 1 300px; }
+
+    .title-block h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(to left, #3b6fd4, #7b4fe0, #b06ef0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.6rem;
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      color: #4a4a6a;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .subhead .badge {
+      background: linear-gradient(90deg, #4facfe, #7b6cf6);
+      color: #ffffff;
+      padding: 0.25rem 1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(79, 100, 246, 0.35);
+    }
+
+    .subhead .tagline {
+      font-style: italic;
+      color: #7b4fe0;
+      border-right: 2px solid #a06ef0;
+      padding-right: 14px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, #4facfe, #7b6cf6);
+      padding: 0.9rem 2rem;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+    }
+
+    .stars { color: #fff9c4; letter-spacing: 3px; }
+
+    .story-section {
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #ffffff;
+    }
+
+    .synopsis { flex: 2 1 350px; }
+
+    .synopsis h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #7b4fe0;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .synopsis h2::before {
+      content: "▌";
+      color: #4facfe;
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .synopsis p {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: #3a3a5a;
+      text-align: justify;
+      background: #f4f7ff;
+      padding: 1.2rem;
+      border-radius: 24px;
+      border-right: 4px solid #7b6cf6;
+      box-shadow: 0 6px 18px rgba(120, 110, 200, 0.12);
+    }
+
+    .cast-box {
+      flex: 1 1 220px;
+      background: linear-gradient(135deg, #e8f3ff, #f0e8ff);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 24px rgba(120, 110, 200, 0.15);
+      border: 1px solid #d8d0ff;
+    }
+
+    .cast-box h3 {
+      font-size: 1.2rem;
+      color: #4facfe;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cast-box ul { list-style: none; }
+
+    .cast-box li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+      color: #3a3a5a;
+      font-size: 1rem;
+      border-bottom: 1px dashed #c8c0ff;
+      padding-bottom: 0.6rem;
+    }
+
+    .cta-section {
+      background: linear-gradient(90deg, #e8f3ff, #f0e8ff);
+      padding: 1.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      border-top: 2px solid #d8d0ff;
+    }
+
+    .cta-text {
+      font-size: 1.2rem;
+      color: #2e2e5a;
+    }
+
+    .cta-text strong {
+      color: #7b4fe0;
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-left: 6px;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #4facfe, #7b6cf6);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(79, 100, 246, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #5fbaff, #8b7cff);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px -6px rgba(79, 100, 246, 0.7);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #7b4fe0;
+      border: 2px solid #7b6cf6;
+      box-shadow: 0 4px 12px rgba(120, 110, 200, 0.15);
+    }
+
+    .btn-outline:hover {
+      background: #f0e8ff;
+      color: #4facfe;
+      border-color: #4facfe;
+      transform: translateY(-2px);
+    }
+
+    .footer-note {
+      background: #7b6cf6;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 650px) {
+      .hero { padding: 1.5rem; justify-content: center; text-align: center; }
+      .poster { flex: 0 0 150px; height: 200px; font-size: 2.8rem; }
+      .title-block h1 { font-size: 2rem; }
+      .subhead { justify-content: center; }
+      .meta-bar { justify-content: center; gap: 10px 20px; padding: 0.9rem 1rem; }
+      .story-section { padding: 1.5rem; }
+      .cta-section { flex-direction: column; text-align: center; padding: 1.5rem; }
+      .btn-group { justify-content: center; width: 100%; }
+      .btn { flex: 1; min-width: 130px; padding: 0.8rem 1rem; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="drama-card">
+    <div class="hero">
+      <div class="poster">
+        🐶
+        <span>هه‌نا / سگ</span>
+      </div>
+      <div class="title-block">
+        <h1>یک روز خوب برای سگ بودن</h1>
+        <div class="subhead">
+          <span class="badge">فانتزی | عاشقانه | کمدی</span>
+          <span class="tagline">«وقتی یک بوسه، همه چیز را تغییر می‌دهد»</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta-bar">
+      <div class="meta-item">⭐ <span class="stars">۸.۰</span> / ۱۰</div>
+      <div class="meta-item">🎬 کارگردان: کیم ده‌وونگ</div>
+      <div class="meta-item">📺 ۱۴ قسمت</div>
+      <div class="meta-item">📅 پخش: اکتبر ۲۰۲۳ (MBC)</div>
+      <div class="meta-item">📖 بر اساس وب‌تون</div>
+    </div>
+
+    <div class="story-section">
+      <div class="synopsis">
+        <h2>داستان سریال</h2>
+        <p>
+          «هان هه‌نا» معلم زبان کره‌ای دبیرستان، از یک طلسم خانوادگی رنج می‌برد: هر بار که مردی را می‌بوسد، نیمه‌شب به مدت شش ساعت به یک سگ تبدیل می‌شود. 
+          تنها راه شکستن این طلسم این است که همان مرد، او را در حالت سگ دوباره ببوسد. اما مشکل اینجاست که تنها کسی که می‌تواند این کار را انجام دهد، 
+          همکار او «جین سو‌وون» معلم ریاضی است که به دلیل ترومای کودکی، ترسی شدید از سگ‌ها دارد. 
+          این دو که کاملاً برای هم نامناسب به نظر می‌رسند، به شکلی غیرمنتظره در مسیر پیچیده‌ای از عشق، راز و اعتماد قرار می‌گیرند.
+        </p>
+      </div>
+      <div class="cast-box">
+        <h3>🎭 بازیگران اصلی</h3>
+        <ul>
+          <li><span>👩</span> پارک گیو-یونگ (هان هه‌نا)</li>
+          <li><span>👨</span> چا اون-وو (جین سو‌وون)</li>
+          <li><span>🧑</span> لی هیون-وو (لی بو‌گیوم)</li>
+          <li><span>🐕</span> «گه‌نا» در نقش سگ هه‌نا</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <div class="cta-text">
+        <strong>همین حالا تماشا کنید</strong> و در این داستان فانتزی و احساسی شریک شوید
+      </div>
+      <div class="btn-group">
+        <a href="#" class="btn">▶ تماشای سریال</a>
+        <!-- دکمه تیزر: لینک مستقیم به نماشا (قابل دسترس در ایران) -->
+        <a href="https://www.namasha.com/v/shNDMYyS" target="_blank" rel="noopener" class="btn btn-outline">🎬 تماشای تریلر (نماشا)</a>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      «یک روز خوب برای سگ بودن» | سریال کره‌ای محصول ۲۰۲۳ | پخش از شبکه MBC
+    </div>
+  </div>
+</body>
+</html>
